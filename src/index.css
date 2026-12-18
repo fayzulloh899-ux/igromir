@@ -1,0 +1,743 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+  background-color: #141210;
+  color: #f5f2ed;
+  line-height: 1.5;
+}
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 8%;
+  background-color: rgba(20, 18, 16, 0.9);
+  border-bottom: 1px solid #2c2622;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #f27c4d;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+}
+
+.nav-links a {
+  color: #d6cfc7;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #f27c4d;
+}
+
+/* Hero */
+.hero {
+  padding: 6rem 8%;
+  text-align: center;
+  background: radial-gradient(
+    circle at top,
+    rgba(242, 124, 77, 0.18),
+    transparent 60%
+  );
+}
+
+.hero-content {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  color: #b5aca2;
+  margin-bottom: 2rem;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  background-color: #f27c4d;
+  color: #141210;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 999px;
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.hero-btn:hover {
+  background-color: #ff8f61;
+  transform: translateY(-2px);
+}
+
+/* Game Grid */
+.games-section {
+  padding: 4rem 8% 5rem;
+}
+
+.games-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  font-weight: 700;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+/* OyinCard */
+.oyin-card-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.oyin-card {
+  background-color: #1f1b18;
+  border: 1px solid #2e2824;
+  border-radius: 16px;
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.oyin-card:hover {
+  transform: translateY(-5px);
+  border-color: #f27c4d;
+}
+
+.oyin-emoji {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  background: linear-gradient(135deg, #2a2420, #1a1613);
+}
+
+.oyin-info {
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.oyin-genre {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #f27c4d;
+}
+
+.oyin-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f5f2ed;
+}
+
+.oyin-rating {
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #d6cfc7;
+}
+
+/* DetailPage */
+.detail-page {
+  padding: 3rem 8% 5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.back-btn {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: #f27c4d;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-btn:hover {
+  text-decoration: underline;
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2.5rem;
+  background-color: #1f1b18;
+  border: 1px solid #2e2824;
+  border-radius: 20px;
+  padding: 2rem;
+  align-items: center;
+}
+
+.detail-emoji {
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7rem;
+  background: linear-gradient(135deg, #2a2420, #1a1613);
+  border-radius: 16px;
+}
+
+.detail-info h1 {
+  font-size: 2.4rem;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.detail-rating {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffd166;
+  margin-bottom: 1.2rem;
+}
+
+.detail-description {
+  color: #d6cfc7;
+  font-size: 1.05rem;
+  margin-bottom: 1.5rem;
+  line-height: 1.65;
+}
+
+.detail-meta {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  color: #b5aca2;
+}
+
+.detail-meta strong {
+  color: #f5f2ed;
+}
+
+/* ContactsPage */
+.contacts-page {
+  padding: 4rem 8%;
+  max-width: 700px;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+}
+
+.contacts-page h1 {
+  font-size: 2.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.contacts-page > p {
+  color: #b5aca2;
+  margin-bottom: 2rem;
+}
+
+.contacts-card {
+  background-color: #1f1b18;
+  border: 1px solid #2e2824;
+  border-radius: 16px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  font-size: 1.1rem;
+}
+
+/* Footer */
+.footer {
+  border-top: 1px solid #2c2622;
+  background-color: #110f0d;
+  padding: 2rem 8%;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  color: #9e958b;
+  font-size: 0.9rem;
+}
+
+.footer-contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .detail-card {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-emoji {
+    height: 180px;
+    font-size: 5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .nav-links {
+    gap: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .footer-contacts {
+    justify-content: center;
+  }
+}
+/* Кнопки языка и темы */
+.nav-controls {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.control-btn {
+  background-color: #2a2420;
+  color: #f5f2ed;
+  border: 1px solid #3f3630;
+  padding: 0.45rem 0.85rem;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition:
+    border-color 0.2s ease,
+    transform 0.15s ease;
+}
+
+.control-btn:hover {
+  border-color: #f27c4d;
+  transform: translateY(-1px);
+}
+
+/* Светлая тема */
+.app.light {
+  background-color: #f6f4f0;
+  color: #1c1917;
+}
+
+.app.light .navbar {
+  background-color: rgba(246, 244, 240, 0.92);
+  border-bottom-color: #dfd8ce;
+}
+
+.app.light .nav-links a {
+  color: #44403c;
+}
+
+.app.light .control-btn {
+  background-color: #e8e2d8;
+  color: #1c1917;
+  border-color: #cfc6b9;
+}
+
+.app.light .oyin-card,
+.app.light .detail-card,
+.app.light .contacts-card {
+  background-color: #ffffff;
+  border-color: #e2dcd2;
+}
+
+.app.light .oyin-emoji,
+.app.light .detail-emoji {
+  background: linear-gradient(135deg, #f3ede4, #e6dfd5);
+}
+
+.app.light .oyin-title,
+.app.light .detail-meta strong {
+  color: #1c1917;
+}
+
+.app.light .oyin-rating,
+.app.light .detail-description,
+.app.light .detail-meta,
+.app.light .hero p,
+.app.light .contacts-page > p {
+  color: #57534e;
+}
+
+.app.light .footer {
+  background-color: #ede8df;
+  border-top-color: #dfd8ce;
+}
+/* Новое лого */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.logo-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f27c4d, #ff4f7b);
+  color: #fff;
+}
+
+.logo-text {
+  background: linear-gradient(90deg, #f27c4d, #ffaa6b);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.nav-fav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fav-badge {
+  background: #f27c4d;
+  color: #141210;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(242, 124, 77, 0.15);
+  color: #f27c4d;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 1.2rem;
+}
+
+.hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  cursor: pointer;
+}
+
+/* Карточка с кнопкой лайка и действиями */
+.oyin-card {
+  position: relative;
+}
+
+.fav-btn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  background: rgba(20, 18, 16, 0.7);
+  border: 1px solid #3f3630;
+  color: #d6cfc7;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.fav-btn.active {
+  color: #ff4f7b;
+  border-color: #ff4f7b;
+}
+
+.oyin-rating,
+.oyin-updated,
+.updated-line,
+.footer-contacts span,
+.control-btn,
+.update-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.star-icon {
+  color: #ffd166;
+}
+
+.oyin-updated {
+  font-size: 0.78rem;
+  color: #9e958b;
+  margin-top: 0.25rem;
+}
+
+.card-actions {
+  display: flex;
+  gap: 0.5rem;
+  padding: 0 1rem 1rem;
+}
+
+.action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.45rem;
+  border-radius: 8px;
+  border: 1px solid #3f3630;
+  background: transparent;
+  color: #d6cfc7;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.action-btn.danger:hover {
+  border-color: #ff4f7b;
+  color: #ff4f7b;
+}
+
+/* Поиск, фильтры, CRUD форма */
+.games-page,
+.page-container {
+  padding: 3rem 8% 5rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 1.5rem 0;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #1f1b18;
+  border: 1px solid #2e2824;
+  border-radius: 12px;
+  padding: 0.65rem 1rem;
+}
+
+.search-box input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-size: 0.95rem;
+}
+
+.select-box,
+.crud-form input,
+.crud-form textarea,
+.review-form input,
+.review-form textarea {
+  background: #1f1b18;
+  border: 1px solid #2e2824;
+  color: inherit;
+  border-radius: 10px;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.92rem;
+}
+
+.crud-form {
+  background: #1f1b18;
+  border: 1px solid #2e2824;
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.crud-form h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.crud-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.crud-buttons {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Отзывы */
+.reviews-section {
+  margin-top: 2.5rem;
+}
+
+.reviews-section h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+}
+
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.review-row {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 0.75rem;
+}
+
+.review-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.review-item,
+.update-card,
+.about-card {
+  background: #1f1b18;
+  border: 1px solid #2e2824;
+  border-radius: 14px;
+  padding: 1.25rem;
+}
+
+.review-head {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+  font-size: 0.9rem;
+}
+
+/* Обновления и О проекте */
+.updates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.update-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.update-date {
+  color: #f27c4d;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+.accent-icon {
+  color: #f27c4d;
+  margin-bottom: 0.6rem;
+}
+
+.muted-text {
+  color: #9e958b;
+}
+
+.center-text {
+  text-align: center;
+}
+
+/* Светлая тема для новых блоков */
+.app.light .search-box,
+.app.light .select-box,
+.app.light .crud-form,
+.app.light .crud-form input,
+.app.light .crud-form textarea,
+.app.light .review-form input,
+.app.light .review-form textarea,
+.app.light .review-item,
+.app.light .update-card,
+.app.light .about-card {
+  background: #ffffff;
+  border-color: #e2dcd2;
+  color: #1c1917;
+}
