@@ -741,3 +741,115 @@ main {
   border-color: #e2dcd2;
   color: #1c1917;
 }
+/* Fiks gorizontalnogo skrolla */
+html,
+body,
+.app {
+  overflow-x: hidden;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Knopka burgera (na kompe skrita) */
+.burger-btn {
+  display: none;
+  background-color: #2a2420;
+  color: #f5f2ed;
+  border: 1px solid #3f3630;
+  padding: 0.45rem;
+  border-radius: 10px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+.app.light .burger-btn {
+  background-color: #e8e2d8;
+  color: #1c1917;
+  border-color: #cfc6b9;
+}
+
+/* Mobilnaya adaptatsiya */
+@media (max-width: 768px) {
+  .navbar {
+    position: relative;
+    padding: 0.9rem 5%;
+    flex-wrap: nowrap;
+  }
+
+  .burger-btn {
+    display: inline-flex;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem 6%;
+    background-color: #1a1614;
+    border-bottom: 1px solid #2e2824;
+    z-index: 100;
+  }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  .app.light .nav-links {
+    background-color: #f6f4f0;
+    border-bottom-color: #dfd8ce;
+  }
+
+  .hero {
+    padding: 3.5rem 6%;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+
+  .games-section,
+  .games-page,
+  .page-container,
+  .detail-page {
+    padding: 2rem 5%;
+  }
+
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-card {
+    flex-direction: column;
+  }
+
+  .review-row,
+  .update-card {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.75rem;
+  }
+
+  .footer-contacts {
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+}
