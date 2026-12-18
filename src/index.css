@@ -8,6 +8,10 @@ html {
   scroll-behavior: smooth;
 }
 
+.app {
+  padding-top: 20px; /* подбери под высоту твоей шапки */
+}
+
 body {
   font-family:
     system-ui,
@@ -779,10 +783,8 @@ body,
 @media (max-width: 768px) {
   .navbar {
     .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      /* ...остальные твои стили (padding, background, display: flex и т.д.)... */
+      padding: 0.9rem 5%;
+      flex-wrap: nowrap;
     }
   }
 
