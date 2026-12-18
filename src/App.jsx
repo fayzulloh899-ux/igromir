@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
@@ -13,7 +13,19 @@ import NotFoundPage from "./pages/NotFoundPage";
 import { gamesData } from "./data/games";
 import { translations } from "./data/translations";
 
-export default function App() {
+function AnimatedRoutes({ children }) {
+  const location = useLocation();
+
+  return (
+    <div key={location.pathname} className="page-transition">
+      {children}
+    </div>
+  );
+}
+
+function AppShell() {
+  const location = useLocation();
+
   const [lang, setLang] = useState("ru");
   const [theme, setTheme] = useState("dark");
 
@@ -83,78 +95,88 @@ export default function App() {
   const t = translations[lang];
 
   return (
+    <div className={`app ${theme}`}>
+      <Navbar
+        t={t}
+        lang={lang}
+        setLang={setLang}
+        theme={theme}
+        setTheme={setTheme}
+        favCount={favorites.length}
+      />
+      <main>
+        <AnimatedRoutes>
+          <Routes location={location}>
+            <Route
+              path="/"
+              element={
+                <HomePage
+                  games={games}
+                  t={t}
+                  favorites={favorites}
+                  onToggleFav={toggleFav}
+                  recentGames={recentGames}
+                />
+              }
+            />
+            <Route
+              path="/games"
+              element={
+                <GamesPage
+                  games={games}
+                  t={t}
+                  favorites={favorites}
+                  onToggleFav={toggleFav}
+                  onAddGame={addGame}
+                  onUpdateGame={updateGame}
+                  onDeleteGame={deleteGame}
+                />
+              }
+            />
+            <Route
+              path="/game/:id"
+              element={
+                <GameDetailPage
+                  games={games}
+                  t={t}
+                  favorites={favorites}
+                  onToggleFav={toggleFav}
+                  onViewGame={viewGame}
+                  reviews={reviews}
+                  onAddReview={addReview}
+                />
+              }
+            />
+            <Route
+              path="/favorites"
+              element={
+                <FavoritesPage
+                  games={games}
+                  t={t}
+                  favorites={favorites}
+                  onToggleFav={toggleFav}
+                />
+              }
+            />
+            <Route
+              path="/updates"
+              element={<UpdatesPage games={games} t={t} />}
+            />
+            <Route path="/about" element={<AboutPage t={t} />} />
+            <Route path="/contacts" element={<ContactsPage t={t} />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </AnimatedRoutes>
+      </main>
+      <Footer t={t} />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
     <BrowserRouter>
-      <div className={`app ${theme}`}>
-        <Navbar
-          t={t}
-          lang={lang}
-          setLang={setLang}
-          theme={theme}
-          setTheme={setTheme}
-          favCount={favorites.length}
-        />
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <HomePage
-                games={games}
-                t={t}
-                favorites={favorites}
-                onToggleFav={toggleFav}
-                recentGames={recentGames}
-              />
-            }
-          />
-          <Route
-            path="/games"
-            element={
-              <GamesPage
-                games={games}
-                t={t}
-                favorites={favorites}
-                onToggleFav={toggleFav}
-                onAddGame={addGame}
-                onUpdateGame={updateGame}
-                onDeleteGame={deleteGame}
-              />
-            }
-          />
-          <Route
-            path="/game/:id"
-            element={
-              <GameDetailPage
-                games={games}
-                t={t}
-                favorites={favorites}
-                onToggleFav={toggleFav}
-                onViewGame={viewGame}
-                reviews={reviews}
-                onAddReview={addReview}
-              />
-            }
-          />
-          <Route
-            path="/favorites"
-            element={
-              <FavoritesPage
-                games={games}
-                t={t}
-                favorites={favorites}
-                onToggleFav={toggleFav}
-              />
-            }
-          />
-          <Route
-            path="/updates"
-            element={<UpdatesPage games={games} t={t} />}
-          />
-          <Route path="/about" element={<AboutPage t={t} />} />
-          <Route path="/contacts" element={<ContactsPage t={t} />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Routes>
-        <Footer t={t} />
-      </div>
+      <AppShell />
     </BrowserRouter>
   );
 }
