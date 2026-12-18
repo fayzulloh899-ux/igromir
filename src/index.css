@@ -778,9 +778,12 @@ body,
 /* Mobilnaya adaptatsiya */
 @media (max-width: 768px) {
   .navbar {
-    position: relative;
-    padding: 0.9rem 5%;
-    flex-wrap: nowrap;
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      /* ...остальные твои стили (padding, background, display: flex и т.д.)... */
+    }
   }
 
   .burger-btn {
