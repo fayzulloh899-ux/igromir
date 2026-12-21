@@ -12,6 +12,7 @@ import ContactsPage from "./pages/ContactsPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import { gamesData } from "./data/games";
 import { translations } from "./data/translations";
+import { fetchGames } from "./services/gamesApi";
 
 function AnimatedRoutes({ children }) {
   const location = useLocation();
@@ -48,6 +49,29 @@ function AppShell() {
     const saved = localStorage.getItem("igromir_reviews");
     return saved ? JSON.parse(saved) : {};
   });
+
+  // Загрузка игр из бесплатного API без ключей и регистрации
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchGames(20)
+      .then((apiGames) => {
+        if (cancelled || !apiGames.length) return;
+        setGames((prev) => {
+          const localOnly = prev.filter((g) => !g.isFromApi);
+          const existingIds = new Set(localOnly.map((g) => g.id));
+          const freshApiGames = apiGames.filter((g) => !existingIds.has(g.id));
+          return [...localOnly, ...freshApiGames];
+        });
+      })
+      .catch(() => {
+        // Если API недоступен — спокойно остаёмся на локальных играх
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     localStorage.setItem("igromir_games", JSON.stringify(games));
